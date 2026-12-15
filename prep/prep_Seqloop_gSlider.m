@@ -103,7 +103,7 @@ function [seq] = prep_Seqloop_gSlider(seq, Actual, RF, Grad, ADC, Delay, Label, 
                             RF.rfRef.signal = RF.rfenvelopeRef * faRef(2)/180;
                         end
 
-                        seq.addBlock(RF.rfRef, Grad.GRO_Spoil, GPE, Grad.G3D_Ref);
+                        seq.addBlock(RF.rfRef, Grad.GRO_Spoil, GPE, Grad.G3D_Ref, Label.lblResetNAV);
 
                         TimeInTR    = TimeInTR    + sum(seq.blockDurations(end-3:end)); % Update duration within TR
                         TimeInSlice = TimeInSlice + sum(seq.blockDurations(end-3:end)); % Update duration within Slice
@@ -118,12 +118,12 @@ function [seq] = prep_Seqloop_gSlider(seq, Actual, RF, Grad, ADC, Delay, Label, 
                             end
                         end
                         if iseg == Actual.nEcho
-                            seq.addBlock(Grad.GRO_SpoilPost, GPE_rew, Grad.G3D_EndSpoil);
+                            seq.addBlock(Grad.GRO_SpoilPost, GPE_rew, Grad.G3D_EndSpoil, Label.lblResetNAV);
                         else
                             if strcmpi(Actual.TRAPS, 'on')
                                 RF.rfRef.signal = RF.rfenvelopeRef * faRef(iseg+1)/180;
                             end
-                            seq.addBlock(RF.rfRef, Grad.GRO_Spoil, GPE, Grad.G3D_Ref);
+                            seq.addBlock(RF.rfRef, Grad.GRO_Spoil, GPE, Grad.G3D_Ref, Label.lblResetNAV);
                         end
                         TimeInTR    = TimeInTR    + sum(seq.blockDurations(end-2:end)); % Update duration within TR
                         TimeInSlice = TimeInSlice + sum(seq.blockDurations(end-2:end)); % Update duration within Slice
